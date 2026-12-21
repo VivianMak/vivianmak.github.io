@@ -80,6 +80,29 @@
     font-weight: 800;
 }
 
+/* Pages with no page-level hero: each chapter carries its own title (a .subheading) */
+.project-content--no-hero {
+    padding-top: 60px; /* plus the chapter's own 80px, clears the fixed navbar the way the hero does */
+}
+
+/* Bold heading for a chapter title or a subheading within one. Works on any heading
+   tag, e.g. <h1 class="subheading">; the class selector outranks the plain h1/h2/h3 rules. */
+.project-text-block .subheading {
+    font-size: 1.75rem;
+    color: var(--dark-gray);
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-weight: 850;
+    text-transform: uppercase;
+}
+
+/* Space above it only when it follows other content, not when it opens the block */
+.project-text-block * + .subheading {
+    margin-top: 48px;
+}
+
 /* .project-text-block h3 {
     font-size: 1rem;
     text-transform: uppercase;
