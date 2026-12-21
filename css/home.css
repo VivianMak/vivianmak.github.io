@@ -208,6 +208,62 @@
     .nav-links { gap: 20px; }
 }
 
+/* Hero on wider screens: use the project grid's columns and gutter so the headshot
+   lines up with the right-hand project column, and size the intro text off the
+   headshot's side (--hero-h) so it runs the full height of the photo at any width. */
+@media (min-width: 769px) {
+    .hero-flex {
+        --hero-h: calc((100cqw - 96px) / 3);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 48px;
+        align-items: stretch;
+        container-type: inline-size;
+    }
+
+    .hero-text {
+        grid-column: span 2;
+        display: flex;
+        flex-direction: column;
+        font-size: calc(var(--hero-h) * 0.06);
+    }
+
+    .hero-text h1 {
+        font-size: 3.06em;
+        margin-bottom: 0.55em;
+    }
+
+    .hero-text p {
+        font-size: 1em;
+        margin-bottom: 0.85em;
+    }
+
+    /* Spare height collects between the heading and the paragraphs, so the last
+       line always ends at the bottom of the headshot */
+    .hero-text p:first-of-type { margin-top: auto; }
+    .hero-text p:last-child { margin-bottom: 0; }
+
+    .hero-image img {
+        display: block;
+        width: 100%;
+    }
+}
+
+/* Project grid drops to two columns here, so the headshot takes the right one */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .hero-flex {
+        --hero-h: calc((100cqw - 48px) / 2);
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-text {
+        grid-column: auto;
+        font-size: calc(var(--hero-h) * 0.048);
+    }
+
+    .hero-text h1 { font-size: 2.4em; }
+}
+
 
 /* -------------------------
    Image Specific Styles
