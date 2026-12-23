@@ -222,6 +222,17 @@
     max-width: 500px;
 }
 
+/* Caption sitting directly under a media row */
+.media-caption {
+    text-align: center;
+    font-style: italic;
+    color: var(--gray);
+}
+
+.media-grid + .media-caption {
+    margin-top: -48px;
+}
+
 .full-media {
     max-width: 1400px;
     margin: 60px auto;
