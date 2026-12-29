@@ -71,16 +71,16 @@
             <section class="project-chapter">
                 <div class="content-grid">
                     <div class="project-text-block">
-                        <h2>01 / The System</h2>
+                        <h2>01 / System Architecutre</h2>
                         <p>
                             Below is a diagram of the fleet communication system for the local software of a single robot (Neato). The system is designed to be decentralized, allowing each robot to independently plan and adjust its path as information is shared across the network. The system consists of two main sub-pipelines: state estimation and path planning.
                         </p>
+                        <h3>State Estimation</h3>
                         <p>
-                            <strong>State Estimation</strong><br>
                             Errors tend to accumulate when working in a multi-agent system or even during internal measurements. When the goal is collision avoidance, obtaining an accurate pose estimate becomes critical. The state estimation sub-pipeline utilizes an Extended Kalman Filter to combine pose estimates from wheel odometry data and visual odometry, resulting in greater accuracy.
                         </p>
+                        <h3>Path Planning</h3>
                         <p>
-                            <strong>Path Planning</strong><br>
                             The path planning sub-pipeline discretizes the environment and uses the A Star algorithm to compute the shortest path to the goal. The next planned step and current pose estimate are shared across the network, establishing a hierarchy for robot navigation.
                         </p>
 
@@ -99,8 +99,8 @@
                         <p>
                             This algorithm utilizes a single mounted camera to generate a pose estimate for each robot in the fleet. Visual odometry follows several key steps (highlighted), but the use of a single camera introduces a critical system flaw. Photogrammetry-based pose extraction requires a depth map (typically obtained through a stereo vision system with two cameras) which is essential for determining rotation and translation between frames.
                         </p>
+                        <h3>MVO Pipeline Overview</h3>
                         <p>
-                            <strong>MVO Pipeline Overview</strong><br>
                             1) Calibrate robot camera for intrinsic and extrinsic parameters<br>
                             2) Image is received from the robot every 1 second<br>
                             3) SIFT-based feature extraction<br>
@@ -108,8 +108,8 @@
                             5) Estimate motion with essential matrix decomposition<br>
                             6) Publish a pose
                         </p>
+                        <h3>System Calibration</h3>
                         <p>
-                            <strong>System Calibration</strong><br>
                             Testing consisted of manually pushing the Neato 0.5m every 6 seconds and compared the recorded distance to the real distance. (A velocity of 0.083 m/s was just a magic number that worked the best with matching features between each frame.)
                         </p>
                         <p>
@@ -127,8 +127,8 @@
                             <img src="images/fleet_robotics_05.png" alt="Rotational test">
                         </div>
 
+                        <h3>Concluding Thoughts</h3>
                         <p>
-                            <strong>Concluding Thoughts</strong><br>
                             The MVO pipeline was able to output pose estimates that were occasionally within tolerances. However, in the end, this pipeline was not fully implemented due to the unpredictable errors and inaccuracy without depth maps. With more time, creating visualizations rather than command line debugging would be helpful in understanding where the errors lie.
                         </p>
                     </div>

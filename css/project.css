@@ -222,6 +222,10 @@
     max-width: 500px;
 }
 
+.media-grid.media-grid--small {
+    max-width: 500px;
+}
+
 /* Caption sitting directly under a media row */
 .media-caption {
     text-align: center;
