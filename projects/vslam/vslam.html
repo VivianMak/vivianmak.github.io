@@ -34,7 +34,7 @@
                     <h1>Visual SLAM (Simultaneous Localization and Mapiing)</h1>
 
                     <div class="media-grid">
-                        <img src="images/cover.jpg" alt="vSLAM">
+                        <img src="images/vSLAM_demo.gif" alt="vSLAM demo: camera view (left) and the point cloud map building in real time (right)">
                     </div>
 
                     <p>
@@ -59,12 +59,20 @@
             <section class="project-chapter">
                 <div class="content-grid">
                     <div class="project-text-block">
-                        <h2>01 / System Architectire</h2>
+                        <h2>01 / System Architecture</h2>
                         <p>
                             The system can be divided into two main nodes, the short-term and long-term data processes. 
                             The short-term steps execute every new frame, while the long-term steps happen when a loop closure is detected.
                             Finally, the output is a 3D representation of the world with correctetd drift.
                         </p>
+                        <!-- <h3>Short-Term Data</h3>
+                        <p>
+                            The short-term steps execute on every new frame.
+                        </p>
+                        <h3>Long-Term Data</h3>
+                        <p>
+                            The long-term steps execute when a loop closure is detected.
+                        </p> -->
                         <div class="media-grid">
                             <img src="images/system_diagram.png" alt="vSLAM System Diagram">
                         </div>
@@ -76,10 +84,40 @@
             <section class="project-chapter">
                 <div class="content-grid">
                     <div class="project-text-block">
-                        <h2>02 / Benchmarks</h2>
+                        <h2>02 / Benchmarking</h2>
                         <p>
-                            I tested the rotational and translational drift across frames.
+                            I wanted to quanitfy the drift when using OpenCV PnP to estimate the cameras translational and rotational movements.
                         </p>
+                        <div class="media-grid">
+                            <img src="images/device_frame.png" alt="Coordinate frames of the caemra">
+                            <img src="images/rotation_test.png" at="Rotation test steup">
+                            <img src="images/translation_test.png" alt="Translation test setup">
+                        </div>
+                        <h3>PnP Rotation Around Yaw</h3>
+                        <p>
+                            The rotation was only tested around the yaw axis because the camera is statically mounted and will primarily rotate around the yaw.
+                            To quantify this, I use a unit circle to ground truth my manual rotations. I initalized the device at 0°, turned the camera to testing angle, then back to 0°.
+                            This measures the drift both at the target angle and after the return to 0°.
+                            The heatmap below shows the median PnP yaw drift for turns from 30° to 180°. 
+                            The intalization has minimal noise, but as soon as the rotation begins, the errors compound.
+                            Next, I plan to add a kalman filter to incporate the device's IMU readings for more accurate rotational estimations.
+                        </p>
+                        <div class="media-grid media-grid--small">
+                            <img src="images/pnp_yaw_heatmap.png" alt="PnP yaw drift heatmap">
+                        </div>
+                        <h3>PnP Translation Along X, Y, Z</h3>
+                        <p>
+                            The translation was quantified by isolating each axis' movement per test and grounded by 50mm step data points.
+                            The plots below show the measured PnP translation for movements along x (left), y (middle), and z (right).
+                            The red markers show the expected position at each 50 mm step, and the other two axes should stay at 0.
+                            The amount of drift tells me, PnP is not the most reliable method for estimating translation.
+                            Next, I plan to redesign the architecture to create "checkpoint" coordinate frames so that errors don't accumulate across thousands of points.
+                        </p>
+                        <div class="media-grid">
+                            <img src="images/pnp_translation_x.png" alt="PnP translation along x">
+                            <img src="images/pnp_translation_y.png" alt="PnP translation along y">
+                            <img src="images/pnp_translation_z.png" alt="PnP translation along z">
+                        </div>
                     </div>
                 </div>
             </section>
